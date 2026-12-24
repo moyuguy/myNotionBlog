@@ -78,11 +78,10 @@ async function filterByMemCache(allPosts, keyword) {
     const page = getPublicPostBlockMap(post, await getDataFromCache(cacheKey, true), allPosts)
     const tagContent =
       post?.tags && Array.isArray(post?.tags) ? post?.tags.join(' ') : ''
-    const categoryContent =
-      post.category && Array.isArray(post.category)
-        ? post.category.join(' ')
-        : ''
-    const articleInfo = post.title + post.summary + tagContent + categoryContent
+    const categoryContent = Array.isArray(post.category)
+      ? post.category.join(' ')
+      : post.category || ''
+    const articleInfo = `${post.title || ''} ${post.summary || ''} ${tagContent} ${categoryContent}`
     let hit = articleInfo.toLowerCase().indexOf(keyword) > -1
     const contentTextList = getPageContentText(post, page)
     // console.log('全文搜索缓存', cacheKey, page != null)
