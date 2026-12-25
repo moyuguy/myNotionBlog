@@ -8,7 +8,7 @@ import {
   normalizeText
 } from '../utils'
 
-export default function PostItem({ post, topTag, keyword = '', matchHint = '' }) {
+export default function PostItem({ post, topTag, keyword = '', matchHint = '', opening = '' }) {
   if (!post) return null
 
   const categoryText = normalizeText(post.category) || '笔记'
@@ -16,6 +16,7 @@ export default function PostItem({ post, topTag, keyword = '', matchHint = '' })
   const readTime = getPostReadTime(post)
   const pinned = isPostPinned(post, topTag)
   const href = getPostHref(post)
+  const summary = post.summary?.trim() || (!post.password && opening)
 
   return (
     <article className='yz-post-row'>
@@ -54,9 +55,9 @@ export default function PostItem({ post, topTag, keyword = '', matchHint = '' })
           {keyword ? highlightKeyword(post.title, keyword, 'yz-mark yz-mark-title') : post.title}
         </h2>
 
-        {post.summary && (
+        {summary && (
           <p className='yz-post-summary'>
-            {keyword ? highlightKeyword(post.summary, keyword, 'yz-mark') : post.summary}
+            {keyword ? highlightKeyword(summary, keyword, 'yz-mark') : summary}
           </p>
         )}
       </SmartLink>

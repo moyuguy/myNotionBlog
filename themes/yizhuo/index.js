@@ -95,6 +95,8 @@ function LayoutPostList(props) {
     tag,
     postCount,
     categoryOptions = [],
+    isHome = false,
+    yizhuoHomeExcerpts = {},
     NOTION_CONFIG
   } = props
 
@@ -149,13 +151,16 @@ function LayoutPostList(props) {
             )}
           </div>
 
-          <div id='posts-wrapper' className='yz-post-list'>
+          <div
+            id='posts-wrapper'
+            className={isHome ? 'yz-post-list yz-home-list' : 'yz-post-list'}>
             {safePosts.length > 0 ? (
               safePosts.map(post => (
                 <PostItem
                   key={post.id || post.slug}
                   post={post}
                   topTag={topTag}
+                  opening={isHome ? yizhuoHomeExcerpts[post.id] : undefined}
                 />
               ))
             ) : (
@@ -189,7 +194,7 @@ function LayoutPostList(props) {
   )
 }
 
-const LayoutIndex = LayoutPostList
+const LayoutIndex = props => <LayoutPostList {...props} isHome />
 
 function LayoutSlug(props) {
   const { post, lock, validPassword, NOTION_CONFIG } = props

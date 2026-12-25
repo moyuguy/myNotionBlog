@@ -132,6 +132,28 @@ describe('Yizhuo theme', () => {
     expect(screen.getByText('浏览全部 2 篇归档文章')).toBeInTheDocument()
   })
 
+  it('shows the authored summary first and uses the opening for public posts without one', () => {
+    render(
+      <LayoutIndex
+        posts={[
+          samplePosts[0],
+          { ...samplePosts[1], summary: '  ' },
+          { id: 'locked', slug: 'locked', title: '加密文章', password: 'protected' }
+        ]}
+        yizhuoHomeExcerpts={{
+          'post-1': '不需要这段开头',
+          'post-2': '公开文章的第一段',
+          locked: '受保护的正文'
+        }}
+      />
+    )
+
+    expect(screen.getByText(samplePosts[0].summary)).toBeInTheDocument()
+    expect(screen.getByText('公开文章的第一段')).toBeInTheDocument()
+    expect(screen.queryByText('不需要这段开头')).not.toBeInTheDocument()
+    expect(screen.queryByText('受保护的正文')).not.toBeInTheDocument()
+  })
+
   it('renders About page with hero, colophon, now, and projects sections', () => {
     render(<LayoutAbout post={null} siteInfo={{ icon: '' }} />)
 

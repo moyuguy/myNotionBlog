@@ -3,7 +3,7 @@ import Head from 'next/head'
 
 /**
  * 亦琢（Yizhuo）主题全局样式
- * 严格还原 Stitch 设计系统：清冽瓷白画廊（浅色）与深邃夜读（暗色）双模
+ * 基于 Stitch 的浅色与暗色设计，采用无衬线标题。
  */
 export function Style() {
   return (
@@ -16,7 +16,7 @@ export function Style() {
           crossOrigin='anonymous'
         />
         <link
-          href='https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;600&family=Red+Hat+Mono:wght@500&display=swap'
+          href='https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400..700&family=Red+Hat+Mono:wght@500&display=swap'
           rel='stylesheet'
         />
       </Head>
@@ -53,7 +53,6 @@ export function Style() {
         --yz-outline-variant: #bec9c6;
         --yz-error: #ba1a1a;
 
-        --yz-font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', Georgia, serif;
         --yz-font-sans: 'Noto Sans SC', 'Source Han Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
         --yz-font-mono: 'Red Hat Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
@@ -233,10 +232,10 @@ export function Style() {
       }
 
       #theme-yizhuo .yz-display-title {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 40px;
-        line-height: 52px;
-        letter-spacing: -0.5px;
+        line-height: 48px;
+        letter-spacing: -0.02em;
         font-weight: 700;
         color: var(--yz-on-surface);
         margin: 0;
@@ -244,26 +243,27 @@ export function Style() {
       }
 
       #theme-yizhuo .yz-page-title {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 32px;
-        line-height: 44px;
-        letter-spacing: -0.25px;
+        line-height: 40px;
+        letter-spacing: -0.02em;
         font-weight: 700;
         color: var(--yz-on-surface);
         margin: 0;
       }
 
       #theme-yizhuo .yz-section-heading {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 24px;
-        line-height: 34px;
-        font-weight: 600;
+        line-height: 32px;
+        font-weight: 650;
+        letter-spacing: -0.012em;
         color: var(--yz-on-surface);
         margin: 0;
       }
 
       #theme-yizhuo .yz-section-subhead {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 20px;
         line-height: 28px;
         font-weight: 600;
@@ -473,7 +473,7 @@ export function Style() {
       }
 
       #theme-yizhuo .yz-brand {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 20px;
         line-height: 28px;
         font-weight: 600;
@@ -704,12 +704,13 @@ export function Style() {
       }
 
       #theme-yizhuo .yz-post-title {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 24px;
-        line-height: 34px;
-        font-weight: 600;
+        line-height: 33px;
+        font-weight: 650;
+        letter-spacing: -0.015em;
         color: var(--yz-on-surface);
-        margin: 2px 0 0;
+        margin: 0;
         transition: color var(--yz-ease-state);
         text-wrap: balance;
       }
@@ -725,6 +726,19 @@ export function Style() {
         color: var(--yz-on-surface-variant);
         margin: 2px 0 0;
         max-width: 65ch;
+      }
+
+      #theme-yizhuo .yz-home-list .yz-post-link {
+        gap: 4px;
+      }
+
+      #theme-yizhuo .yz-home-list .yz-post-summary {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+        margin: 0;
       }
 
       #theme-yizhuo .yz-pagination {
@@ -801,10 +815,10 @@ export function Style() {
       }
 
       #theme-yizhuo .yz-article-title {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 40px;
-        line-height: 52px;
-        letter-spacing: -0.5px;
+        line-height: 50px;
+        letter-spacing: -0.02em;
         font-weight: 700;
         color: var(--yz-on-surface);
         margin: 0;
@@ -834,7 +848,7 @@ export function Style() {
         justify-content: center;
         background-color: var(--yz-surface-container);
         color: var(--yz-primary);
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-weight: 700;
         font-size: 16px;
       }
@@ -1023,7 +1037,8 @@ export function Style() {
       #theme-yizhuo #article-wrapper .notion-h1,
       #theme-yizhuo #article-wrapper .notion-h2,
       #theme-yizhuo #article-wrapper .notion-h3 {
-        font-family: var(--yz-font-serif) !important;
+        font-family: var(--yz-font-sans) !important;
+        letter-spacing: -0.012em;
         color: var(--yz-on-surface);
         scroll-margin-top: 88px;
       }
@@ -1267,7 +1282,7 @@ export function Style() {
       }
 
       #theme-yizhuo .yz-adjacent-title {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 16px;
         line-height: 24px;
         font-weight: 600;
@@ -1290,7 +1305,7 @@ export function Style() {
       }
 
       #theme-yizhuo .yz-comments-head h2 {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 24px;
         line-height: 34px;
         font-weight: 600;
@@ -1357,10 +1372,10 @@ export function Style() {
       }
 
       #theme-yizhuo .yz-year-heading {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 32px;
-        line-height: 44px;
-        letter-spacing: -0.25px;
+        line-height: 40px;
+        letter-spacing: -0.02em;
         font-weight: 700;
         color: var(--yz-on-surface);
         margin: 0;
@@ -1406,7 +1421,7 @@ export function Style() {
       }
 
       #theme-yizhuo .yz-archive-item-title {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 18px;
         line-height: 26px;
         font-weight: 600;
@@ -1500,7 +1515,7 @@ export function Style() {
       }
 
       #theme-yizhuo .yz-empty-title {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 20px;
         line-height: 28px;
         font-weight: 600;
@@ -1565,7 +1580,7 @@ export function Style() {
           var(--yz-surface-container) 100%
         );
         color: var(--yz-primary);
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 72px;
         font-weight: 700;
       }
@@ -1626,7 +1641,7 @@ export function Style() {
       }
 
       #theme-yizhuo .yz-bento-head h2 {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 20px;
         line-height: 28px;
         font-weight: 600;
@@ -1704,7 +1719,7 @@ export function Style() {
       }
 
       #theme-yizhuo .yz-project-head h3 {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 18px;
         line-height: 26px;
         font-weight: 600;
@@ -1763,7 +1778,7 @@ export function Style() {
       }
 
       #theme-yizhuo .yz-lock-copy h2 {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 20px;
         line-height: 28px;
         font-weight: 600;
@@ -1864,7 +1879,7 @@ export function Style() {
       }
 
       #theme-yizhuo .yz-notfound-code {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 60px;
         line-height: 1;
         font-weight: 700;
@@ -1873,10 +1888,11 @@ export function Style() {
       }
 
       #theme-yizhuo .yz-notfound-title {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 32px;
-        line-height: 44px;
+        line-height: 40px;
         font-weight: 700;
+        letter-spacing: -0.02em;
         color: var(--yz-on-surface);
         margin: 0;
       }
@@ -1912,7 +1928,7 @@ export function Style() {
       }
 
       #theme-yizhuo .yz-notfound-recent-head h2 {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 20px;
         line-height: 28px;
         font-weight: 600;
@@ -1955,7 +1971,7 @@ export function Style() {
       }
 
       #theme-yizhuo .yz-recent-card-title {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 16px;
         line-height: 24px;
         font-weight: 600;
@@ -2005,7 +2021,7 @@ export function Style() {
       }
 
       #theme-yizhuo .yz-footer-brand {
-        font-family: var(--yz-font-serif);
+        font-family: var(--yz-font-sans);
         font-size: 16px;
         line-height: 24px;
         font-weight: 600;
@@ -2129,7 +2145,7 @@ export function Style() {
         #theme-yizhuo .yz-article-title {
           font-size: 28px;
           line-height: 38px;
-          letter-spacing: -0.25px;
+          letter-spacing: -0.015em;
         }
 
         #theme-yizhuo .yz-filter-bar {
