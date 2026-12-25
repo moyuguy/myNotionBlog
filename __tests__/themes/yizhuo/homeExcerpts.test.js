@@ -1,5 +1,5 @@
 import { getPostBlocks } from '@/lib/db/SiteDataApi'
-import { getYizhuoHomeExcerpts } from '@/themes/yizhuo/homeExcerpts'
+import { getYizhuoHomeExcerpts } from '@/lib/db/notion/getYizhuoHomeExcerpts'
 
 jest.mock('@/lib/db/SiteDataApi', () => ({
   getPostBlocks: jest.fn()
