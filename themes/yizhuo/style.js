@@ -2149,6 +2149,7 @@ export function Style() {
         }
 
         #theme-yizhuo .yz-filter-bar {
+          width: 100%;
           flex-wrap: nowrap;
           overflow-x: auto;
           padding-bottom: 4px;
