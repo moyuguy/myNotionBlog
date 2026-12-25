@@ -1112,23 +1112,84 @@ export function Style() {
       }
 
       #theme-yizhuo #article-wrapper .notion-simple-table {
-        width: 100%;
-        border-collapse: collapse;
-        border: 1px solid var(--yz-outline-variant);
-        border-radius: 12px;
-        overflow: hidden;
-        background-color: var(--yz-card);
+        display: block !important;
+        width: 100% !important;
+        overflow-x: auto !important;
+        white-space: normal !important;
+        border: 1px solid var(--yz-outline-variant) !important;
+        border-radius: 12px !important;
+        background-color: var(--yz-card) !important;
+        border-collapse: separate !important;
+        border-spacing: 0 !important;
+        margin: 16px 0;
       }
 
-      #theme-yizhuo #article-wrapper .notion-simple-table td {
-        border-color: var(--yz-outline-variant);
-        padding: 10px 14px;
+      #theme-yizhuo #article-wrapper .notion-simple-table tbody,
+      #theme-yizhuo #article-wrapper .notion-simple-table thead {
+        display: table !important;
+        width: 100% !important;
+        border-collapse: separate !important;
+        border-spacing: 0 !important;
+      }
+
+      #theme-yizhuo #article-wrapper .notion-simple-table tr {
+        display: table-row !important;
+        width: auto !important;
+      }
+
+      #theme-yizhuo #article-wrapper .notion-simple-table td,
+      #theme-yizhuo #article-wrapper .notion-simple-table th {
+        display: table-cell !important;
+        border-top: 0 !important;
+        border-left: 0 !important;
+        border-right: 1px solid var(--yz-outline-variant) !important;
+        border-bottom: 1px solid var(--yz-outline-variant) !important;
+        padding: 12px 16px !important;
         font-size: 14px;
+        line-height: 22px;
+        vertical-align: top;
+        white-space: normal !important;
+        word-break: break-word;
+      }
+
+      #theme-yizhuo #article-wrapper .notion-simple-table td:last-child,
+      #theme-yizhuo #article-wrapper .notion-simple-table th:last-child {
+        border-right: 0 !important;
+      }
+
+      #theme-yizhuo #article-wrapper .notion-simple-table tr:last-child td,
+      #theme-yizhuo #article-wrapper .notion-simple-table tr:last-child th {
+        border-bottom: 0 !important;
+      }
+
+      #theme-yizhuo #article-wrapper .notion-simple-table tr:first-child td:first-child,
+      #theme-yizhuo #article-wrapper .notion-simple-table tr:first-child th:first-child {
+        border-top-left-radius: 11px;
+      }
+
+      #theme-yizhuo #article-wrapper .notion-simple-table tr:first-child td:last-child,
+      #theme-yizhuo #article-wrapper .notion-simple-table tr:first-child th:last-child {
+        border-top-right-radius: 11px;
+      }
+
+      #theme-yizhuo #article-wrapper .notion-simple-table tr:last-child td:first-child,
+      #theme-yizhuo #article-wrapper .notion-simple-table tr:last-child th:first-child {
+        border-bottom-left-radius: 11px;
+      }
+
+      #theme-yizhuo #article-wrapper .notion-simple-table tr:last-child td:last-child,
+      #theme-yizhuo #article-wrapper .notion-simple-table tr:last-child th:last-child {
+        border-bottom-right-radius: 11px;
       }
 
       #theme-yizhuo #article-wrapper .notion-simple-table-header {
-        background-color: var(--yz-surface-low);
+        background-color: var(--yz-surface-low) !important;
         font-weight: 500;
+        color: var(--yz-on-surface);
+      }
+
+      .dark #theme-yizhuo #article-wrapper .notion-simple-table-header {
+        background-color: var(--yz-surface-container) !important;
       }
 
       #theme-yizhuo #article-wrapper .notion-bookmark {
