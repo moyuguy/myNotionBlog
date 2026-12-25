@@ -86,7 +86,7 @@ describe('Yizhuo theme', () => {
     mockRouter.replace.mockClear()
   })
 
-  it('renders Header navigation including 首页, 归档, 关于 and 搜索', () => {
+  it('hides About link in Header and Footer when Notion has no about page configured', () => {
     render(
       <LayoutBase customNav={[]} customMenu={null}>
         <div>页面内容</div>
@@ -95,8 +95,22 @@ describe('Yizhuo theme', () => {
 
     expect(screen.getAllByText('首页').length).toBeGreaterThan(0)
     expect(screen.getAllByText('归档').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('关于').length).toBeGreaterThan(0)
+    expect(screen.queryByText('关于')).not.toBeInTheDocument()
+    expect(screen.queryByText('关于作者')).not.toBeInTheDocument()
     expect(screen.getByLabelText('搜索文章')).toBeInTheDocument()
+  })
+
+  it('shows About link in Header and Footer when Notion configures an about page', () => {
+    render(
+      <LayoutBase
+        customNav={[{ name: '关于', href: '/about', show: true }]}
+        customMenu={[]}>
+        <div>页面内容</div>
+      </LayoutBase>
+    )
+
+    expect(screen.getAllByText('关于').length).toBeGreaterThan(0)
+    expect(screen.getByText('关于作者')).toBeInTheDocument()
   })
 
   it('renders Home post list with category filter chips and pinned badge', () => {

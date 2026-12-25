@@ -62,6 +62,7 @@ export function Style() {
         --yz-shadow-md: 0 8px 24px rgba(11, 28, 48, 0.08);
 
         min-height: 100vh;
+        min-height: 100dvh;
         display: flex;
         flex-direction: column;
         background-color: var(--yz-surface);
@@ -105,6 +106,12 @@ export function Style() {
 
         --yz-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
         --yz-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36);
+      }
+
+      html,
+      body,
+      #__next {
+        min-height: 100%;
       }
 
       html,
@@ -193,6 +200,8 @@ export function Style() {
       #theme-yizhuo .yz-main {
         flex: 1 0 auto;
         width: 100%;
+        display: flex;
+        flex-direction: column;
       }
 
       #theme-yizhuo .yz-container {
@@ -1910,6 +1919,9 @@ export function Style() {
 
       /* 共享页脚 */
       #theme-yizhuo .yz-footer {
+        margin-top: auto;
+        flex-shrink: 0;
+        width: 100%;
         border-top: 1px solid var(--yz-outline-variant);
         background-color: var(--yz-footer-bg);
       }

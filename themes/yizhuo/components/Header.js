@@ -37,7 +37,6 @@ export default function Header({ customNav = [], customMenu = [], NOTION_CONFIG 
     yzConfig('YIZHUO_SHOW_RSS', true, NOTION_CONFIG) &&
     siteConfig('ENABLE_RSS', true, NOTION_CONFIG)
   const showDarkToggle = yzConfig('YIZHUO_SHOW_DARK_TOGGLE', true, NOTION_CONFIG)
-  const showAboutLink = yzConfig('YIZHUO_SHOW_ABOUT_LINK', true, NOTION_CONFIG)
 
   const currentPath = normalizeHref(router.asPath || router.pathname || '/')
 
@@ -52,14 +51,13 @@ export default function Header({ customNav = [], customMenu = [], NOTION_CONFIG 
 
   const coreLinks = [
     { name: '首页', href: '/' },
-    { name: '归档', href: '/archive' },
-    ...(showAboutLink ? [{ name: '关于', href: '/about' }] : [])
+    { name: '归档', href: '/archive' }
   ]
 
   const seenHrefs = new Set(coreLinks.map(item => normalizeHref(item.href)))
   const seenNames = new Set(coreLinks.map(item => item.name))
 
-  // Flatten and append extra Notion custom menu items without duplicating 首页 / 归档 / 关于 / 搜索
+  // 仅追加 Notion 实际配置的自定义菜单/页面（未配置关于页时不自动显示）
   const extraLinks = []
   rawCustom.forEach(item => {
     if (!item || item.show === false) return

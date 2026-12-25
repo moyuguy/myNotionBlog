@@ -2,30 +2,20 @@ import BLOG from '@/blog.config'
 import { siteConfig } from '@/lib/config'
 import { resolvePostProps } from '@/lib/db/SiteDataApi'
 import { isExport } from '@/lib/utils/buildMode'
-import { getQueryParam } from '@/lib/utils'
 import { DynamicLayout } from '@/themes/theme'
-import { useRouter } from 'next/router'
 
 const isStaticExport = process.env.EXPORT === 'true'
 
 /**
  * 独立关于页面路由
- * 若 Notion 中存在 slug 为 about 的页面则附带正文数据；否则由支持 LayoutAbout 的主题渲染默认关于页
+ * 仅在 Notion 中已配置并发布 slug 为 about 的页面时展示；未配置时返回 404 隐藏该页面
  */
 const About = props => {
-  const router = useRouter()
-  const baseTheme = siteConfig('THEME', BLOG.THEME, props.NOTION_CONFIG)
-  const queryTheme =
-    router?.query?.theme || getQueryParam(router?.asPath, 'theme')
-  const activeTheme = String(queryTheme || baseTheme || '')
-    .split(',')[0]
-    .trim()
-    .toLowerCase()
-
-  if (!props.post && activeTheme !== 'yizhuo') {
-    return <DynamicLayout theme={baseTheme} layoutName='Layout404' {...props} />
+  const theme = siteConfig('THEME', BLOG.THEME, props.NOTION_CONFIG)
+  if (!props.post) {
+    return <DynamicLayout theme={theme} layoutName='Layout404' {...props} />
   }
-  return <DynamicLayout theme={baseTheme} layoutName='LayoutAbout' {...props} />
+  return <DynamicLayout theme={theme} layoutName='LayoutAbout' {...props} />
 }
 
 export async function getStaticProps({ locale, revalidateReason }) {
@@ -36,16 +26,25 @@ export async function getStaticProps({ locale, revalidateReason }) {
     revalidateReason
   })
 
+  const revalidate =
+    isStaticExport || isExport()
+      ? undefined
+      : siteConfig(
+          'NEXT_REVALIDATE_SECOND',
+          BLOG.NEXT_REVALIDATE_SECOND,
+          props.NOTION_CONFIG
+        )
+
+  if (!props.post) {
+    return {
+      notFound: true,
+      revalidate
+    }
+  }
+
   return {
     props,
-    revalidate:
-      isStaticExport || isExport()
-        ? undefined
-        : siteConfig(
-            'NEXT_REVALIDATE_SECOND',
-            BLOG.NEXT_REVALIDATE_SECOND,
-            props.NOTION_CONFIG
-          )
+    revalidate
   }
 }
 

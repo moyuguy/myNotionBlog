@@ -145,6 +145,39 @@ export function escapeRegExp(str) {
   return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
+export function findAboutNavItem(customNav = [], customMenu = []) {
+  const candidates = []
+  const collect = list => {
+    if (!Array.isArray(list)) return
+    list.forEach(item => {
+      if (!item || item.show === false) return
+      candidates.push(item)
+      if (Array.isArray(item.subMenus)) collect(item.subMenus)
+    })
+  }
+  collect(customMenu)
+  collect(customNav)
+
+  return (
+    candidates.find(item => {
+      const href = String(item.href || item.to || item.slug || '')
+        .split('?')[0]
+        .split('#')[0]
+        .replace(/\/+$/, '')
+        .toLowerCase()
+      const name = String(item.name || item.title || '').trim().toLowerCase()
+      return (
+        href === '/about' ||
+        href === 'about' ||
+        href.endsWith('/about') ||
+        name === '关于' ||
+        name === '关于我' ||
+        name === 'about'
+      )
+    }) || null
+  )
+}
+
 export function highlightKeyword(text, keyword, className = 'yz-mark') {
   const source = String(text || '')
   const query = String(keyword || '').trim()

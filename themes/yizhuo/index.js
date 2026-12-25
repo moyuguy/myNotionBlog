@@ -20,7 +20,7 @@ function LayoutBase({ children, customNav = [], customMenu = [], NOTION_CONFIG }
   const { isLiteMode } = useGlobal()
 
   return (
-    <div id='theme-yizhuo'>
+    <div id='theme-yizhuo' className='min-h-screen flex flex-col'>
       <Style />
       {!isLiteMode && (
         <Header
@@ -29,8 +29,14 @@ function LayoutBase({ children, customNav = [], customMenu = [], NOTION_CONFIG }
           NOTION_CONFIG={NOTION_CONFIG}
         />
       )}
-      <main className='yz-main'>{children}</main>
-      {!isLiteMode && <Footer NOTION_CONFIG={NOTION_CONFIG} />}
+      <main className='yz-main flex-1'>{children}</main>
+      {!isLiteMode && (
+        <Footer
+          customNav={customNav}
+          customMenu={customMenu}
+          NOTION_CONFIG={NOTION_CONFIG}
+        />
+      )}
     </div>
   )
 }
