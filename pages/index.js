@@ -11,7 +11,8 @@ import { formatNotionBlock } from '@/lib/db/notion/getPostBlocks'
 import { generateRobotsTxt } from '@/lib/utils/robots.txt'
 import { generateRss, shouldGenerateRssForLocale } from '@/lib/utils/rss'
 import { generateSitemapXml } from '@/lib/utils/sitemap.xml'
-import { DynamicLayout } from '@/themes/theme'
+import { DynamicLayout, THEMES } from '@/themes/theme'
+import { getYizhuoHomeExcerpts } from '@/lib/db/notion/getYizhuoHomeExcerpts'
 import { generateRedirectJson } from '@/lib/utils/redirect'
 import { checkDataFromAlgolia } from '@/lib/plugins/algolia'
 import pLimit from 'p-limit'
@@ -134,6 +135,21 @@ export async function getStaticProps(req) {
       // 生成重定向 JSON
       generateRedirectJson(props)
     }
+  }
+
+  const siteMode = String(process.env.NEXT_PUBLIC_SITE_MODE || '').toLowerCase()
+  // The static homepage also serves ?theme=yizhuo when the theme is available.
+  if (
+    siteMode !== 'seo' &&
+    siteMode !== 'starter' &&
+    (THEMES.includes('yizhuo') ||
+      siteConfig('THEME', BLOG.THEME, props.NOTION_CONFIG) === 'yizhuo')
+  ) {
+    props.yizhuoHomeExcerpts = await getYizhuoHomeExcerpts(
+      props.posts,
+      props.allPages,
+      siteConfig('POST_PREVIEW_CONCURRENCY', 5, props.NOTION_CONFIG)
+    )
   }
 
   // 生成全文索引 - 仅在 yarn build 时执行 && process.env.npm_lifecycle_event === 'build'

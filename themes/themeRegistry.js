@@ -38,7 +38,8 @@ export const REGISTERED_THEMES = [
   'tangly',
   'thoughtlite',
   'typography',
-  'xuhome'
+  'xuhome',
+  'yizhuo'
 ]
 
 export const EmptyBaseLayout = ({ children }) => <>{children}</>
@@ -94,7 +95,7 @@ export const createThemeLayoutWrapper =
 
 // 以下注册表必须在模块顶层逐一保留静态字面量 import('@/themes/<name>')，
 // 确保 Next.js SWC next_dynamic 能为每个主题注入 loadableGenerated，并在 SSR preloadAll() 阶段完整预加载。
-// 同时 Webpack 会将 29 套主题拆分为独立异步 chunk，首屏仅下发当前激活的 1 套主题。
+// 同时 Webpack 会将 30 套主题拆分为独立异步 chunk，首屏仅下发当前激活的 1 套主题。
 export const THEME_BASE_LOADERS = {
   claude: dynamic(() => import('@/themes/claude').then(createThemeLayoutWrapper('claude', 'LayoutBase', EmptyBaseLayout)), { ssr: true }),
   commerce: dynamic(() => import('@/themes/commerce').then(createThemeLayoutWrapper('commerce', 'LayoutBase', EmptyBaseLayout)), { ssr: true }),
@@ -124,7 +125,8 @@ export const THEME_BASE_LOADERS = {
   tangly: dynamic(() => import('@/themes/tangly').then(createThemeLayoutWrapper('tangly', 'LayoutBase', EmptyBaseLayout)), { ssr: true }),
   thoughtlite: dynamic(() => import('@/themes/thoughtlite').then(createThemeLayoutWrapper('thoughtlite', 'LayoutBase', EmptyBaseLayout)), { ssr: true }),
   typography: dynamic(() => import('@/themes/typography').then(createThemeLayoutWrapper('typography', 'LayoutBase', EmptyBaseLayout)), { ssr: true }),
-  xuhome: dynamic(() => import('@/themes/xuhome').then(createThemeLayoutWrapper('xuhome', 'LayoutBase', EmptyBaseLayout)), { ssr: true })
+  xuhome: dynamic(() => import('@/themes/xuhome').then(createThemeLayoutWrapper('xuhome', 'LayoutBase', EmptyBaseLayout)), { ssr: true }),
+  yizhuo: dynamic(() => import('@/themes/yizhuo').then(createThemeLayoutWrapper('yizhuo', 'LayoutBase', EmptyBaseLayout)), { ssr: true })
 }
 
 export const THEME_PAGE_LOADERS = {
@@ -156,7 +158,8 @@ export const THEME_PAGE_LOADERS = {
   tangly: dynamic(() => import('@/themes/tangly').then(createThemeLayoutWrapper('tangly', null, EmptyPageLayout)), { ssr: true, loading: TanglyPageLoading }),
   thoughtlite: dynamic(() => import('@/themes/thoughtlite').then(createThemeLayoutWrapper('thoughtlite', null, EmptyPageLayout)), { ssr: true, loading: DefaultLayoutLoading }),
   typography: dynamic(() => import('@/themes/typography').then(createThemeLayoutWrapper('typography', null, EmptyPageLayout)), { ssr: true, loading: DefaultLayoutLoading }),
-  xuhome: dynamic(() => import('@/themes/xuhome').then(createThemeLayoutWrapper('xuhome', null, EmptyPageLayout)), { ssr: true, loading: DefaultLayoutLoading })
+  xuhome: dynamic(() => import('@/themes/xuhome').then(createThemeLayoutWrapper('xuhome', null, EmptyPageLayout)), { ssr: true, loading: DefaultLayoutLoading }),
+  yizhuo: dynamic(() => import('@/themes/yizhuo').then(createThemeLayoutWrapper('yizhuo', null, EmptyPageLayout)), { ssr: true, loading: DefaultLayoutLoading })
 }
 
 export const THEME_INDEX_LOADERS = {
@@ -194,5 +197,6 @@ export const THEME_CONFIG_LOADERS = {
   tangly: () => import('@/themes/tangly/config'),
   thoughtlite: () => import('@/themes/thoughtlite/config'),
   typography: () => import('@/themes/typography/config'),
-  xuhome: () => import('@/themes/xuhome/config')
+  xuhome: () => import('@/themes/xuhome/config'),
+  yizhuo: () => import('@/themes/yizhuo/config')
 }

@@ -16,15 +16,21 @@ const Search = props => {
   const router = useRouter()
   const keyword = router?.query?.s
 
+  const safePosts = Array.isArray(posts) ? posts : []
+
   let filteredPosts
   // 静态过滤
   if (keyword) {
-    filteredPosts = posts.filter(post => {
-      const tagContent = post?.tags ? post?.tags.join(' ') : ''
-      const categoryContent = post.category ? post.category.join(' ') : ''
-      const searchContent =
-        post.title + post.summary + tagContent + categoryContent
-      return searchContent.toLowerCase().includes(keyword.toLowerCase())
+    const normalizedKeyword = String(keyword).trim().toLowerCase()
+    filteredPosts = safePosts.filter(post => {
+      const tagContent = Array.isArray(post?.tags)
+        ? post.tags.join(' ')
+        : post?.tags || ''
+      const categoryContent = Array.isArray(post?.category)
+        ? post.category.join(' ')
+        : post?.category || ''
+      const searchContent = `${post?.title || ''} ${post?.summary || ''} ${tagContent} ${categoryContent}`
+      return searchContent.toLowerCase().includes(normalizedKeyword)
     })
   } else {
     filteredPosts = []
@@ -32,6 +38,7 @@ const Search = props => {
 
   props = {
     ...props,
+    allSearchPosts: safePosts,
     posts: filteredPosts,
     postCount: filteredPosts.length,
     keyword: keyword || ''
