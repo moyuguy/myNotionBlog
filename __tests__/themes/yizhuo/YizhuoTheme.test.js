@@ -86,6 +86,18 @@ describe('Yizhuo theme', () => {
     mockRouter.replace.mockClear()
   })
 
+  it('uses configured author and bio with the database icon on article pages', () => {
+    render(<LayoutSlug post={samplePosts[0]} siteInfo={{ icon: '/database.png' }} NOTION_CONFIG={{ AUTHOR: '作者', BIO: '作者简介' }} />)
+    expect(screen.getByText('作者简介')).toBeInTheDocument()
+    expect(screen.getByAltText('作者')).toHaveAttribute('src', '/database.png')
+  })
+
+  it('prefers an article-specific subtitle and falls back to the database icon', () => {
+    render(<LayoutSlug post={samplePosts[0]} siteInfo={{ icon: '/database.png' }} NOTION_CONFIG={{ AUTHOR: '作者', BIO: '简介', YIZHUO_ARTICLE_AUTHOR_SUBTITLE: '专属说明' }} />)
+    expect(screen.getByText('专属说明')).toBeInTheDocument()
+    expect(screen.getByAltText('作者')).toHaveAttribute('src', '/database.png')
+  })
+
   it('hides About link in Header and Footer when Notion has no about page configured', () => {
     render(
       <LayoutBase customNav={[]} customMenu={null}>

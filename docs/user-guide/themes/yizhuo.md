@@ -18,6 +18,8 @@
 2. 关于页面的标题、简介、技术栈、近期事项与作品列表均可在 `themes/yizhuo/config.js` 中修改，或在 Notion 的 `Notion_Config` 中使用同名键（`YIZHUO_ABOUT_*`）直接覆盖。
 3. 也可在预览环境 URL 后追加 `?theme=yizhuo` 体验主题效果。
 
+文章作者区可在 Notion 配置中心设置 `AUTHOR`（作者名）和 `BIO`（简介），并勾选启用。文章专用的 `YIZHUO_ARTICLE_AUTHOR_SUBTITLE` 优先于 `BIO`；头像使用数据库图标。站点名称可通过 `TITLE` 配置，未配置时使用数据库名称。
+
 ## 上游同步说明
 
 - 主题核心文件全部集中在独立的 `themes/yizhuo/` 目录中，不改动 NotionNext 其他内置主题。

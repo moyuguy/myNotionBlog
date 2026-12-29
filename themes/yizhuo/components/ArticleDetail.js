@@ -111,6 +111,8 @@ export default function ArticleDetail({
     siteConfig('TITLE', '', NOTION_CONFIG) ||
     '亦琢'
   const authorSubtitle =
+    NOTION_CONFIG?.YIZHUO_ARTICLE_AUTHOR_SUBTITLE ||
+    NOTION_CONFIG?.BIO ||
     yzConfig('YIZHUO_ARTICLE_AUTHOR_SUBTITLE', '同步自 Notion 工作区', NOTION_CONFIG)
   const avatar = siteInfo?.icon || ''
   const categoryText = normalizeText(post.category)
