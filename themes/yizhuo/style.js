@@ -142,9 +142,15 @@ export function Style() {
         text-decoration: none;
       }
 
+      #theme-yizhuo button,
+      #theme-yizhuo input,
+      #theme-yizhuo textarea,
+      #theme-yizhuo select {
+        font-family: inherit;
+      }
+
       #theme-yizhuo button {
         cursor: pointer;
-        font-family: inherit;
       }
 
       #theme-yizhuo :focus-visible {
@@ -218,7 +224,6 @@ export function Style() {
 
       #theme-yizhuo .yz-list-col {
         width: 100%;
-        max-width: 896px;
         margin: 0 auto;
       }
 
@@ -488,6 +493,7 @@ export function Style() {
 
       #theme-yizhuo .yz-nav-desktop {
         display: flex;
+        flex-wrap: nowrap;
         align-items: center;
         gap: 32px;
       }
@@ -580,6 +586,7 @@ export function Style() {
       #theme-yizhuo .yz-mobile-drawer {
         display: none;
         flex-direction: column;
+        flex-wrap: nowrap;
         gap: 8px;
         border-top: 1px solid var(--yz-outline-variant);
         background-color: var(--yz-card);
@@ -921,12 +928,14 @@ export function Style() {
       #theme-yizhuo .yz-toc-nav {
         display: flex;
         flex-direction: column;
+        flex-wrap: nowrap;
         gap: 8px;
         max-height: calc(100vh - 200px);
         overflow-y: auto;
       }
 
       #theme-yizhuo .yz-toc-link {
+        flex-shrink: 0;
         font-size: 13px;
         line-height: 20px;
         color: var(--yz-on-surface-variant);

@@ -24,11 +24,11 @@ const CONFIG = {
   // 关于页面：关于本站卡片
   YIZHUO_ABOUT_COLOPHON_TITLE: '关于本站',
   YIZHUO_ABOUT_COLOPHON_BODY:
-    '本站基于开源项目 NotionNext 构建，内容全部托管于 Notion 数据库并通过 Vercel 自动增量更新。主题采用清冽瓷白与深玉青配色，搭配免费开源的思源宋体与思源黑体混排，刻意隐去冗余的侧边栏挂件，只保留最纯粹的阅读体验。',
+    '本站基于开源项目 NotionNext 构建，内容全部托管于 Notion 数据库并通过 Vercel 自动增量更新。主题采用清冽瓷白与深玉青配色，搭配免费开源的思源黑体排版，刻意隐去冗余的侧边栏挂件，只保留最纯粹的阅读体验。',
   YIZHUO_ABOUT_TECH_STACK: [
     'Next.js',
     'Tailwind CSS',
-    '思源宋体（开源免费）'
+    '思源黑体（开源免费）'
   ],
 
   // 关于页面：近期在琢磨卡片

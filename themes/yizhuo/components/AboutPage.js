@@ -44,7 +44,7 @@ export default function AboutPage({ post, siteInfo, NOTION_CONFIG }) {
   const colophonBody = yzConfig('YIZHUO_ABOUT_COLOPHON_BODY', '', NOTION_CONFIG)
   const techStack = normalizeList(
     yzConfig('YIZHUO_ABOUT_TECH_STACK', undefined, NOTION_CONFIG),
-    ['Next.js', 'Tailwind CSS', '思源宋体（开源免费）']
+    ['Next.js', 'Tailwind CSS', '思源黑体（开源免费）']
   )
 
   const nowTitle = yzConfig('YIZHUO_ABOUT_NOW_TITLE', '近期在琢磨', NOTION_CONFIG)
